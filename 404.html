@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#0d4f3c" />
+    <link rel="manifest" href="/guney-afrika-katalog/manifest.webmanifest" />
+    <link rel="icon" href="/guney-afrika-katalog/icon-192.png" />
+    <link rel="apple-touch-icon" href="/guney-afrika-katalog/apple-touch-icon.png" />
+    <title>Güney Afrika Kataloğu</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; }
+      body { min-height: 100dvh; display: grid; place-items: center; padding: 24px 16px; background: #0d4f3c; color: #16211c; font: 16px/1.45 system-ui, sans-serif; }
+      form { display: grid; gap: 14px; width: min(380px, 100%); padding: 26px 24px; border-radius: 14px; background: #fff; }
+      h1 { font-size: 1.35rem; line-height: 1.25; }
+      label { display: grid; gap: 6px; font-size: .95rem; }
+      input, button { height: 48px; border-radius: 8px; font: inherit; }
+      input { width: 100%; padding: 0 14px; border: 1px solid #9fada5; font-size: 1.05rem; }
+      button { border: 0; background: #0d4f3c; color: #fff; font-weight: 600; cursor: pointer; }
+      button:disabled { opacity: .65; cursor: default; }
+      :focus-visible { outline: 3px solid #e39a1f; outline-offset: 2px; }
+      #message { min-height: 1.45em; color: #b3261e; font-size: .92rem; }
+      [hidden] { display: none; }
+    </style>
+  </head>
+  <body>
+    <form id="form" hidden>
+      <h1 id="title"></h1>
+      <!-- Tarayıcının şifre yöneticisi kaydı bu adla tutar -->
+      <input type="text" name="username" autocomplete="username" value="katalog" hidden />
+      <label><span id="label"></span><input id="password" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required /></label>
+      <button id="open"></button>
+      <p id="message" role="alert"></p>
+    </form>
+    <script src="/guney-afrika-katalog/ortak.js"></script>
+    <script src="/guney-afrika-katalog/giris.js"></script>
+  </body>
+</html>
