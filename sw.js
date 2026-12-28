@@ -15,7 +15,7 @@ async function readList(key, fresh) {
   const cache = await caches.open(CACHE)
   const old = await cache.match(LIST)
   let res = null
-  if (!old || fresh) res = await fetch(LIST, { cache: 'no-cache', signal: AbortSignal.timeout(old ? 4000 : 30_000) }).catch(() => null)
+  if (!old || fresh) res = await fetch(LIST + '?' + Date.now(), { cache: 'no-cache', signal: AbortSignal.timeout(old ? 4000 : 30_000) }).catch(() => null)
   if (res && !res.ok) res = null
   if (!res && !old) throw new Error('liste yok')
   const copy = res?.clone()

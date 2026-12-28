@@ -38,9 +38,11 @@ $('form').addEventListener('submit', async e => {
   $('open').disabled = true
   $('open').textContent = t.busy
   try {
+    // GitHub dosyaları 10 dakika önbellekte tutar; soru işaretli adres her zaman güncel dosyayı getirir.
+    const fresh = '?' + Date.now()
     const [info, sample] = await Promise.all([
-      fetch(new URL('anahtar.json', base), { cache: 'no-cache' }).then(r => r.json()),
-      fetch(new URL('d/liste.bin', base), { cache: 'no-cache' }).then(r => r.arrayBuffer()),
+      fetch(new URL('anahtar.json' + fresh, base), { cache: 'no-cache' }).then(r => r.json()),
+      fetch(new URL('d/liste.bin' + fresh, base), { cache: 'no-cache' }).then(r => r.arrayBuffer()),
     ])
     const text = $('password').value.trim().toLowerCase()
     const material = await crypto.subtle.importKey('raw', new TextEncoder().encode(text), 'PBKDF2', false, ['deriveKey'])
